@@ -1,0 +1,19 @@
+seed: 42
+device: "mps"
+
+data:
+  patch_dim: 512 # dimension d'entrée (ou flatten du patch)
+  full_emb_dim: 512  # dimension de l'embedding FP32
+  batch_size: 128
+
+model:
+  hidden_dim: 512
+  bin_dim: 1024     # dimension de l'embedding binaire {-1, +1}^D
+  density_bits: 16  # bits réservés pour coder l'intensité/densité du patch
+
+training:
+  epochs: 30
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  lambda_entropy: 0.1
+  lambda_density: 0.5
