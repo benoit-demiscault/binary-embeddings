@@ -52,8 +52,8 @@ class GeometricDensityEmbeddingLoss(nn.Module):
         z_dens = z_binnary[:, :self.k_density]
         z_geometric = z_binnary[:, self.k_density:]
 
-        loss_geometric = self.loss_geometric(z_geometric, e_fp)
-        loss_density = self.loss_density(z_dens, e_fp)
+        loss_geometric, _ = self.loss_geometric(z_geometric, e_fp)
+        loss_density, _ = self.loss_density(z_dens, e_fp)
 
         loss_global = loss_geometric + self.lambda_dens * loss_density
         detail = {
